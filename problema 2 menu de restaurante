@@ -1,0 +1,99 @@
+"""
+Universidad Nacional Abierta y a Distancia (UNAD)
+Curso: Fundamentos de Programación (Código: 213022)
+Fase 5 - Evaluación Final POA
+Problema 2: Promoción en menú de restaurante mediante matriz y funciones.
+Estudiante: Felipe Ken Castro Trujillo
+"""
+
+
+def calcular_precio_final(categoria, precio_base, categoria_objetivo, umbral_precio):
+    """
+    Calcula el precio final de un producto aplicando un 15 % de descuento
+    si pertenece a la categoría objetivo y su precio base supera el umbral.
+
+    Parámetros:
+        categoria (str): Categoría del producto.
+        precio_base (float): Precio original del producto.
+        categoria_objetivo (str): Categoría seleccionada para la promoción.
+        umbral_precio (float): Precio mínimo (no inclusivo) para aplicar descuento.
+
+    Retorna:
+        tuple: (precio_final, descuento_aplicado)
+    """
+    PORCENTAJE_DESCUENTO = 0.15
+
+    # Estructura de control condicional compuesta (and)
+    if categoria == categoria_objetivo and precio_base > umbral_precio:
+        descuento = precio_base * PORCENTAJE_DESCUENTO
+        precio_final = precio_base - descuento
+        return precio_final, True
+    else:
+        return precio_base, False
+
+
+def generar_reporte_menu(menu, categoria_objetivo, umbral_precio):
+    """
+    Recorre la matriz del menú e imprime el detalle de precios base y finales.
+
+    Parámetros:
+        menu (list[list]): Matriz con filas [Nombre, Categoría, Precio base].
+        categoria_objetivo (str): Categoría con promoción vigente.
+        umbral_precio (float): Umbral de precio base para activar el descuento.
+    """
+    print("=" * 78)
+    print("REPORTE DE PROMOCIÓN DEL MENÚ DEL RESTAURANTE")
+    print(f"Categoría en promoción: {categoria_objetivo} | Precio base mayor a: ${umbral_precio:,.0f}")
+    print("=" * 78)
+    print(f"{'Producto':<28} {'Categoría':<16} {'Precio Base':>12} {'Estado':<10} {'Precio Final':>12}")
+    print("-" * 78)
+
+    total_productos_descuento = 0
+
+    # Estructura de repetición para recorrer cada fila de la matriz
+    for fila in menu:
+        nombre_producto = fila[0]
+        categoria = fila[1]
+        precio_base = fila[2]
+
+        precio_final, tiene_descuento = calcular_precio_final(
+            categoria, precio_base, categoria_objetivo, umbral_precio
+        )
+
+        if tiene_descuento:
+            estado = "-15 %"
+            total_productos_descuento += 1
+        else:
+            estado = "Sin desc."
+
+        print(
+            f"{nombre_producto:<28} {categoria:<16} "
+            f"${precio_base:>10,.0f} {estado:<10} ${precio_final:>10,.0f}"
+        )
+
+    print("-" * 78)
+    print(f"Total de productos evaluados: {len(menu)}")
+    print(f"Productos con promoción aplicada: {total_productos_descuento}")
+    print("=" * 78)
+
+
+def main():
+    # Matriz del menú: [Nombre del producto, Categoría, Precio base] (6 productos)
+    menu_restaurante = [
+        ["Bandeja Paisa", "Platos Fuertes", 42000],
+        ["Ajiaco Santafereño", "Platos Fuertes", 32000],
+        ["Churrasco a la Parrilla", "Platos Fuertes", 48000],
+        ["Empanadas x4", "Entradas", 14000],
+        ["Jugo Natural de Mora", "Bebidas", 9500],
+        ["Flan de Caramelo", "Postres", 12000],
+    ]
+
+    # Parámetros de la promoción previamente definidos
+    categoria_objetivo = "Platos Fuertes"
+    umbral_precio = 35000
+
+    generar_reporte_menu(menu_restaurante, categoria_objetivo, umbral_precio)
+
+
+if __name__ == "__main__":
+    main()
